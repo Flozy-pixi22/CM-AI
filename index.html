@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101016">
+  <title>CONTENT AI</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#101016; --surface:#191923; --surface2:#222230; --text:#f7f6fb; --muted:#a6a4b5; --line:rgba(255,255,255,.09); --accent:#a88bff; --accent2:#7355d7; --shadow:0 12px 30px rgba(0,0,0,.2); }
+    [data-theme="light"] { color-scheme:light; --bg:#f6f5fa; --surface:#ffffff; --surface2:#f0eef7; --text:#191722; --muted:#777386; --line:rgba(34,27,57,.10); --accent:#7554d6; --accent2:#5e3fc0; --shadow:0 12px 30px rgba(48,36,82,.07); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; transition:background .2s,color .2s; }
+    .page { width:min(100%,560px); margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)); }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:850; letter-spacing:.09em; }
+    .brand-mark { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; color:white; background:linear-gradient(145deg,#b79cff,#6547ca); box-shadow:0 7px 18px #8060d544; font-size:18px; }
+    .theme-btn { border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:13px; padding:9px 12px; font-size:13px; font-weight:700; }
+    .hero { border:1px solid var(--line); background:linear-gradient(140deg,var(--surface),var(--surface2)); border-radius:24px; padding:23px 20px; box-shadow:var(--shadow); margin-bottom:20px; position:relative; overflow:hidden; }
+    .eyebrow { color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:9px; }
+    h1 { margin:0; font-size:28px; line-height:1.13; letter-spacing:-.04em; max-width:330px; }
+    .sub { margin:10px 0 0; color:var(--muted); line-height:1.45; font-size:14px; max-width:330px; }
+    .spark { position:absolute; right:14px; top:20px; font-size:58px; opacity:.2; }
+    .section-title { margin:20px 2px 11px; font-size:14px; color:var(--muted); font-weight:750; }
+    .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .tool { text-align:left; border:1px solid var(--line); background:var(--surface); color:var(--text); padding:15px; border-radius:18px; min-height:114px; box-shadow:var(--shadow); cursor:pointer; transition:transform .12s,border-color .12s; }
+    .tool:active { transform:scale(.98); }
+    .tool.selected { border:1.5px solid var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent); }
+    .tool-icon { display:block; font-size:24px; margin-bottom:11px; }
+    .tool strong { display:block; font-size:14px; margin-bottom:4px; }
+    .tool small { color:var(--muted); font-size:11px; }
+    .form { margin-top:19px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:17px; box-shadow:var(--shadow); }
+    label { display:block; margin-bottom:9px; font-weight:750; font-size:13px; }
+    textarea,select { width:100%; border:1px solid var(--line); border-radius:13px; background:var(--surface2); color:var(--text); font:inherit; font-size:14px; padding:13px; outline:none; }
+    textarea { min-height:88px; resize:vertical; }
+    textarea:focus,select:focus { border-color:var(--accent); }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
+    .row label { margin:0; }
+    select { width:auto; min-width:125px; padding:10px 12px; }
+    .hint { margin:9px 1px 0; color:var(--muted); font-size:11px; line-height:1.45; }
+    .submit { margin-top:15px; width:100%; border:0; border-radius:14px; padding:15px; color:white; background:linear-gradient(100deg,#9876f2,#6848c9); font-size:15px; font-weight:800; box-shadow:0 8px 18px #7655d633; cursor:pointer; }
+    .submit:active { transform:translateY(1px); }
+    .footer { margin-top:18px; display:flex; justify-content:center; gap:7px; color:var(--muted); font-size:11px; }
+    .status { display:none; color:var(--muted); margin-top:10px; text-align:center; font-size:12px; }
+    @media(min-width:480px) { .page { padding-left:22px; padding-right:22px; } h1 { font-size:32px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand"><span class="brand-mark">✦</span><span>CONTENT AI</span></div>
+      <button class="theme-btn" id="themeBtn" type="button">☀️ Светлая тема</button>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">ТВОЯ КОНТЕНТ-СТУДИЯ</div>
+      <h1>Создавай контент проще.</h1>
+      <p class="sub">Выбери инструмент, укажи тему — CONTENT AI подготовит результат в Telegram.</p>
+      <div class="spark">✧</div>
+    </section>
+    <div class="section-title">Что будем создавать?</div>
+    <section class="tools" aria-label="Инструменты">
+      <button class="tool selected" data-tool="ideas" type="button"><span class="tool-icon">💡</span><strong>Идеи для видео</strong><small>5 идей с планом ролика</small></button>
+      <button class="tool" data-tool="script" type="button"><span class="tool-icon">🎬</span><strong>Сценарий</strong><small>Сценарий короткого видео</small></button>
+      <button class="tool" data-tool="titles" type="button"><span class="tool-icon">✍️</span><strong>Заголовки</strong><small>7 вариантов для публикации</small></button>
+      <button class="tool" data-tool="hashtags" type="button"><span class="tool-icon">#️⃣</span><strong>Хештеги</strong><small>Подборка по твоей теме</small></button>
+      <button class="tool" data-tool="plan" type="button" style="grid-column:1/-1;min-height:90px"><span class="tool-icon">📅</span><strong>Контент-план</strong><small>План публикаций на 7 или 30 дней</small></button>
+    </section>
+    <section class="form">
+      <label for="topic">Тема твоего контента</label>
+      <textarea id="topic" maxlength="70" placeholder="Например: фитнес для начинающих, кулинария, путешествия..."></textarea>
+      <div class="row" id="daysRow" hidden>
+        <label for="days">Продолжительность</label>
+        <select id="days"><option value="7">7 дней</option><option value="30">30 дней · Premium</option></select>
+      </div>
+      <p class="hint">От 2 до 70 символов. Готовый результат придёт сообщением от бота.</p>
+      <button class="submit" id="sendBtn" type="button">Создать в CONTENT AI →</button>
+      <div class="status" id="status" role="status"></div>
+    </section>
+    <div class="footer"><span>✦</span><span>CONTENT AI · ТВОИ ИДЕИ В ДЕЙСТВИЕ</span></div>
+  </main>
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const storedTheme = localStorage.getItem('content-ai-theme');
+  const initialTheme = storedTheme || (tg && tg.colorScheme === 'light' ? 'light' : 'dark');
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    localStorage.setItem('content-ai-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ Светлая тема' : '🌙 Чёрная тема';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta.content = theme === 'dark' ? '#101016' : '#f6f5fa';
+  }
+  setTheme(initialTheme);
+  themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  let selectedTool = 'ideas';
+  const toolCards = [...document.querySelectorAll('.tool')];
+  const daysRow = document.getElementById('daysRow');
+  toolCards.forEach(card => card.addEventListener('click', () => {
+    toolCards.forEach(item => item.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedTool = card.dataset.tool;
+    daysRow.hidden = selectedTool !== 'plan';
+  }));
+
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const topic = document.getElementById('topic').value.trim();
+    const status = document.getElementById('status');
+    if (topic.length < 2 || topic.length > 70) {
+      status.style.display = 'block';
+      status.textContent = 'Напиши тему длиной от 2 до 70 символов.';
+      return;
+    }
+    if (!tg || typeof tg.sendData !== 'function') {
+      status.style.display = 'block';
+      status.textContent = 'Открой эту страницу внутри Telegram через кнопку /app у бота.';
+      return;
+    }
+    const data = {tool:selectedTool, topic};
+    if (selectedTool === 'plan') data.days = Number(document.getElementById('days').value);
+    status.style.display = 'block';
+    status.textContent = 'Отправляю запрос боту…';
+    tg.sendData(JSON.stringify(data));
+  });
+</script>
+</body>
+</html>
